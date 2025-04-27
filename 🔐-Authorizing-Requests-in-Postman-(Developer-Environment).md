@@ -1,56 +1,92 @@
-<html>
-<body>
-<!--StartFragment--><p data-start="63" data-end="237" class="">This short guide shows <strong data-start="86" data-end="97">exactly</strong> how to request and forward a Keycloak access-token from Postman so your calls to the micro-services in <em data-start="201" data-end="217">sample-project</em> succeed in <strong data-start="229" data-end="236">DEV</strong>.</p>
-<hr data-start="239" data-end="242" class="">
-<h3 data-start="244" data-end="290" class="">1.  Add the Keycloak alias to <code data-start="278" data-end="290">/etc/hosts</code></h3>
-<p data-start="292" data-end="621" class="">Keycloak is started inside Docker with the internal hostname <strong data-start="353" data-end="367"><code data-start="355" data-end="365">keycloak</code></strong>.<br data-start="368" data-end="371">
-Your Spring resources validate the incoming JWT against the <em data-start="431" data-end="439">issuer</em> URL saved inside the token (which also contains that hostname).<br data-start="503" data-end="506">
-For the token to be <strong data-start="526" data-end="539">requested</strong> <em data-start="540" data-end="545">and</em> later <strong data-start="552" data-end="565">validated</strong> correctly, your workstation must resolve the same name.</p>
-<pre class="overflow-visible!" data-start="623" data-end="784"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]">bash</div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Edit</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span><span class="hljs-comment"># Mac / Linux</span></span><span>
-sudo nano /etc/hosts         </span><span><span class="hljs-comment"># or any editor you prefer</span></span><span>
-</span><span><span class="hljs-comment"># Windows (run as Administrator)</span></span><span>
-notepad  C:\Windows\System32\drivers\etc\hosts
-</span></span></code></div></div></pre>
-<p data-start="786" data-end="848" class="">Add this line (keep the space/tabs intact, one entry per row):</p>
-<pre class="overflow-visible!" data-start="850" data-end="878"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary select-none rounded-t-[5px]"></div><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-sidebar-surface-primary text-token-text-secondary dark:bg-token-main-surface-secondary flex items-center rounded-sm px-2 font-sans text-xs"><span class="" data-state="closed"><button class="flex gap-1 items-center select-none px-4 py-1" aria-label="Copy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy</button></span><span class="" data-state="closed"><button class="flex items-center gap-1 px-4 py-1 select-none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-xs"><path d="M2.5 5.5C4.3 5.2 5.2 4 5.5 2.5C5.8 4 6.7 5.2 8.5 5.5C6.7 5.8 5.8 7 5.5 8.5C5.2 7 4.3 5.8 2.5 5.5Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5.66282 16.5231L5.18413 19.3952C5.12203 19.7678 5.09098 19.9541 5.14876 20.0888C5.19933 20.2067 5.29328 20.3007 5.41118 20.3512C5.54589 20.409 5.73218 20.378 6.10476 20.3159L8.97693 19.8372C9.72813 19.712 10.1037 19.6494 10.4542 19.521C10.7652 19.407 11.0608 19.2549 11.3343 19.068C11.6425 18.8575 11.9118 18.5882 12.4503 18.0497L20 10.5C21.3807 9.11929 21.3807 6.88071 20 5.5C18.6193 4.11929 16.3807 4.11929 15 5.5L7.45026 13.0497C6.91175 13.5882 6.6425 13.8575 6.43197 14.1657C6.24513 14.4392 6.09299 14.7348 5.97903 15.0458C5.85062 15.3963 5.78802 15.7719 5.66282 16.5231Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.5 7L18.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Edit</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span><span>127.0.0.1   keycloak
-</span></span></code></div></div></pre>
-<p data-start="880" data-end="977" class=""><em data-start="880" data-end="894">Save → close</em>.<br data-start="895" data-end="898">
-You can now open <code data-start="915" data-end="937">http://keycloak:8080</code> in the browser and reach the container.</p>
-<blockquote data-start="979" data-end="1406">
-<p data-start="981" data-end="1009" class=""><strong data-start="981" data-end="1007">Why is this mandatory?</strong></p>
-<ul data-start="1012" data-end="1406">
-<li data-start="1012" data-end="1095" class="">
-<p data-start="1014" data-end="1095" class=""><strong data-start="1014" data-end="1032">Token creation</strong>: Postman calls <code data-start="1048" data-end="1074">http://keycloak:8080/...</code> to create the JWT.</p>
-</li>
-<li data-start="1098" data-end="1406" class="">
-<p data-start="1100" data-end="1406" class=""><strong data-start="1100" data-end="1120">Token validation</strong>: Each micro-service verifies the <code data-start="1154" data-end="1159">iss</code> claim (<code data-start="1167" data-end="1217">http://keycloak:8080/realms/sample-project-realm</code>).<br data-start="1219" data-end="1222">
-If the hostname differs (e.g., you generated the token from <code data-start="1284" data-end="1295">localhost</code> but the backend expects <code data-start="1320" data-end="1330">keycloak</code>), the resource-server rejects the request as <strong data-start="1376" data-end="1405">invalid issuer / audience</strong>.</p>
-</li>
-</ul>
-</blockquote>
-<hr data-start="1408" data-end="1411" class="">
-<h3 data-start="1413" data-end="1444" class="">2.  Default DEV credentials</h3>
-<div class="group pointer-events-none relative flex justify-center *:pointer-events-auto"><span class="pointer-events-none absolute start-full top-4 z-10 hidden h-full w-fit ps-2 md:block" data-state="closed"><button class="hover:bg-token-main-surface-secondary text-token-text-secondary pointer-events-auto rounded-lg px-1 py-1 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-md-heavy"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg></button></span><div class="tableContainer horzScrollShadows relative">
-Item | Value | Scope
--- | -- | --
-User | narvane | DEV only
-Password | 123 | DEV only
-Realm | sample-project-realm | all envs
-Client | postman (public client) | DEV only
 
-</div></div>
-<hr data-start="3844" data-end="3847" class="">
-<h3 data-start="3849" data-end="3881" class="">6.  Production notes (TL;DR)</h3>
-<ul data-start="3883" data-end="4211">
-<li data-start="3883" data-end="4029" class="">
-<p data-start="3885" data-end="4029" class="">The <code data-start="3889" data-end="3901">/etc/hosts</code> entry is <strong data-start="3911" data-end="3919">only</strong> required in local dev.<br data-start="3942" data-end="3945">
-In staging / prod, DNS or service-discovery already resolves <code data-start="4008" data-end="4018">keycloak</code> correctly.</p>
-</li>
-<li data-start="4030" data-end="4211" class="">
-<p data-start="4032" data-end="4211" class="">The public client <strong data-start="4050" data-end="4063"><code data-start="4052" data-end="4061">postman</code></strong> and the user <strong data-start="4077" data-end="4090"><code data-start="4079" data-end="4088">narvane</code></strong> are <em data-start="4095" data-end="4100">not</em> created in production realms.<br data-start="4130" data-end="4133">
-Use confidential clients and real user credentials provided by the IAM team.</p>
-</li>
-</ul>
-<!--EndFragment-->
-</body>
-</html>
+# 🔐 How to Authorize Requests in Postman (DEV)
+
+This page shows **exactly** how to request and forward a Keycloak access token from Postman so your calls to the micro‑services in **sample‑project** work in the developer environment.
+
+---
+
+## 1. Add the `keycloak` Alias to `/etc/hosts`
+
+Keycloak runs inside Docker and is exposed internally as **keycloak**.  
+Your Spring resource‑servers verify the JWT’s `iss` claim (`http://keycloak:8080/realms/sample-project-realm`).  
+If your workstation can’t resolve that hostname, the backend rejects the token.
+
+### Edit the hosts file
+
+    # macOS / Linux
+    sudo nano /etc/hosts           # use any editor you prefer
+
+    # Windows (run as Administrator)
+    notepad C:\Windows\System32\drivers\etc\hosts
+
+Append:
+
+    127.0.0.1   keycloak
+
+Save and close.  
+You should now be able to open `http://keycloak:8080` in the browser.
+
+---
+
+## 2. Default DEV Credentials
+
+| Item          | Value      | Notes          |
+| ------------- | ---------- | -------------- |
+| **User**      | narvane    | DEV only       |
+| **Password**  | 123        | DEV only       |
+| **Realm**     | sample-project-realm | all envs |
+| **Client ID** | postman    | public client (DEV only) |
+
+> **Production:** the account above is **not** provisioned. Use real users through the normal IAM flow.
+
+---
+
+## 3. Configure OAuth 2.0 in Postman
+
+1. Create / open the request you want to test, e.g.  
+   `GET http://localhost:8085/api/users/test-auth`
+2. Go to **Authorization** tab → **Type** = **OAuth 2.0** → click **Get New Access Token**.
+3. Fill in:
+
+| Field | Value |
+| ----- | ----- |
+| Token Name | keycloak-token |
+| Grant Type | Password Credentials |
+| Access Token URL | http://keycloak:8080/realms/sample-project-realm/protocol/openid-connect/token |
+| Client ID | postman |
+| Client Secret | *(leave blank)* |
+| Username | narvane |
+| Password | 123 |
+| Scope | openid |
+| Client Authentication | Send as Basic Auth header |
+
+4. Click **Get Token** → **Use Token**.  
+5. Ensure *Add authorization data to* **Request Headers** is selected.  
+   Postman will now insert `Authorization: Bearer <JWT>` automatically.
+
+---
+
+## 4. Token Lifetime & Re‑use
+
+* Default dev token lifetime: **5 minutes**.  
+  After expiry you will receive **401 Unauthorized**. Click **Refresh Token** or request a new one.
+* If you test multiple collections, store the values in a **Postman environment** (`{{kc_host}}`, `{{kc_user}}`, …).
+
+---
+
+## 5. Troubleshooting
+
+| Symptom | Likely Cause | Fix |
+| ------- | ------------ | --- |
+| `invalid_grant` while requesting token | Wrong user / password / client ID | Re‑check the dialog fields |
+| `invalid_token` / `issuer is not valid` from backend | Workstation can’t resolve **keycloak** | Verify `/etc/hosts` entry |
+| Always 401 from service | Token expired | Refresh or get a new token |
+| `keycloak:8080` unreachable | Container down / port not mapped | `docker ps` & confirm `-p 8080:8080` |
+
+---
+
+## 6. Production Notes
+
+* The `/etc/hosts` trick is **only** for local development. CI, staging, and prod use real DNS / service discovery.
+* The public client **postman** and test user **narvane** exist **only in DEV**.  
+  Production uses confidential clients and real users.
